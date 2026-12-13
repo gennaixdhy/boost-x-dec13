@@ -6,7 +6,7 @@
 //
 // Node 22, standard library only, no network, no clock.
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
 const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
@@ -48,4 +48,6 @@ for (const post of posts) {
 
 mkdirSync(outputDir, { recursive: true });
 const copy = JSON.stringify({ posts }, null, 2) + "\n";
-writeFileSync(join(outputDir, "posts.json"), copy);
+const outPath = join(outputDir, "posts.json");
+writeFileSync(outPath, copy);
+chmodSync(outPath, 0o644);
